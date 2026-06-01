@@ -19,6 +19,7 @@ namespace BuberDinner.Application.Authentication.Commands.Register
         }
         public async Task<ErrorOr<AuthenticationResult>> Handle(RegisterCommand command, CancellationToken cancellationToken)
         {
+            await Task.CompletedTask;
             // check if user exists
             if (_userRepository.GetUserByEmail(command.Email) is not null)
             {
