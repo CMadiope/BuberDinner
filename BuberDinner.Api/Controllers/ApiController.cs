@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ErrorOr;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuberDinner.Api.Controllers
 {
     [ApiController]
+    [Authorize]
+
     public class ApiController : ControllerBase
     {
         protected IActionResult Problem(List<Error> errors)
